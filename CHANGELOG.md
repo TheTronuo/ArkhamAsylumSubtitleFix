@@ -1,3 +1,13 @@
+# 0.3.2
+
+- Fixed low-resolution font fallback with localized packages such as the Polish
+  translation (issue #3).
+- Added support for Steam GOTY with the Joker DLC patch (issue #6).
+- Optimized the Direct3D9 `SetTexture` hook (~2.5x lower overhead) and stripped
+  test code from release binaries.
+- Fixed small punctuation proportions, long path handling, vtable page
+  permissions, and added `InitializeASI` export for standard ASI loaders.
+
 # 0.3.1
 
 - Fix blurry subtitles after display mode/resolution changes, including DLDSR

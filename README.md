@@ -28,7 +28,7 @@ Configurable subtitle size and vertical positioning for **Batman: Arkham Asylum 
    - `ArkhamSubtitleScale.ini`
 4. Launch the game normally. No compilation is required.
 
-If another mod already supplies `dinput8.dll`, do not overwrite it. This minimal loader loads only this mod's ASI. Compatibility with other loaders is not implemented or tested.
+If another mod already supplies `dinput8.dll`, do not overwrite it. Standard ASI loaders that invoke `InitializeASI` (such as Ultimate ASI Loader) can load `ArkhamSubtitleScale.asi` directly.
 
 ## Settings
 
@@ -63,6 +63,9 @@ Only these exact `ShippingPC-BmGame.exe` SHA256 hashes are accepted:
 ```text
 Steam GOTY
 4dac1f5e2ac6710b7378fdce74601f616f4753e3756cb5fda63c7519cc2eb028
+
+Steam GOTY with Joker DLC patch
+ed65ce3c52baca7adaea00cb0e5def3d8a78bd05f7ceacd68a68462e92d8dab2
 
 GOG without Joker DLC patch — Testing
 9483c5084c7ef02d7243616dbc31219363652fc73bb29a155a9940f5cb1cc6cd

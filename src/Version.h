@@ -1,0 +1,5 @@
+#pragma once
+#define ARKHAM_VERSION_MAJOR 0
+#define ARKHAM_VERSION_MINOR 3
+#define ARKHAM_VERSION_PATCH 2
+#define ARKHAM_VERSION_STR "0.3.2"

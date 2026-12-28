@@ -1,0 +1,40 @@
+#include <winver.h>
+#include "Version.h"
+
+#ifdef ARKHAM_LOADER_RC
+#define ARKHAM_FILE_DESC "DirectInput8 ASI Loader for Arkham Subtitle Scale"
+#define ARKHAM_ORIG_NAME "dinput8.dll"
+#define ARKHAM_INT_NAME  "dinput8"
+#else
+#define ARKHAM_FILE_DESC "Configurable high-resolution subtitles for Batman: Arkham Asylum"
+#define ARKHAM_ORIG_NAME "ArkhamSubtitleScale.asi"
+#define ARKHAM_INT_NAME  "ArkhamSubtitleScale"
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     ARKHAM_VERSION_MAJOR,ARKHAM_VERSION_MINOR,ARKHAM_VERSION_PATCH,0
+PRODUCTVERSION  ARKHAM_VERSION_MAJOR,ARKHAM_VERSION_MINOR,ARKHAM_VERSION_PATCH,0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription",  ARKHAM_FILE_DESC "\0"
+            VALUE "FileVersion",      ARKHAM_VERSION_STR ".0\0"
+            VALUE "InternalName",     ARKHAM_INT_NAME "\0"
+            VALUE "LegalCopyright",   "MIT License\0"
+            VALUE "OriginalFilename", ARKHAM_ORIG_NAME "\0"
+            VALUE "ProductName",      "Arkham Subtitle Scale\0"
+            VALUE "ProductVersion",   ARKHAM_VERSION_STR "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

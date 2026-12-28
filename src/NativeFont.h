@@ -12,10 +12,13 @@ struct NativeFontDrawScope {
 };
 // Only a verified original decoder in an already mapped game EXE is used.
 bool InitializeNativeFontDecoder(void* gameModule, FontLog log);
-bool TestNativeFontDecoderBounds();
 // Extracts original contours from installed packages; never edits game assets.
 bool PrepareNativeFonts(const wchar_t* gameRoot, FontLog log);
 bool InstallNativeFontHooks(FontLog log);
+#ifdef SUBTITLE_TEST
+bool TestNativeFontDecoderBounds();
 bool TestNativeFontPackage(const wchar_t* path, const wchar_t* previewDirectory, FontLog log);
 bool TestNativeFontRejection();
+bool TestNativeFontLocalizationFallback(const wchar_t* intPackagePath, FontLog log);
 bool TestNativeFontGPU(FontLog log);
+#endif

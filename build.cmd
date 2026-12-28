@@ -13,15 +13,23 @@ if errorlevel 1 exit /b 1
 :compile
 cd /d "%~dp0"
 if not exist build mkdir build
-cl /nologo /W4 /O2 /MT /EHsc /std:c++17 /c src\NativeFont.cpp /Fobuild\NativeFont.obj
+rc /nologo /fo build\AsiVersion.res src\Version.rc
 if errorlevel 1 exit /b 1
-cl /nologo /W4 /O2 /MT /EHsc /std:c++17 /LD src\SubtitleScale.cpp build\NativeFont.obj /Fobuild\SubtitleScale.obj /Febuild\ArkhamSubtitleScale.asi /link /MACHINE:X86 advapi32.lib d3d9.lib dxguid.lib gdiplus.lib user32.lib
+rc /nologo /DARKHAM_LOADER_RC /fo build\LoaderVersion.res src\Version.rc
 if errorlevel 1 exit /b 1
-cl /nologo /W4 /O2 /MT /EHsc /LD src\Loader.cpp /Fobuild\Loader.obj /Febuild\dinput8.dll /link /MACHINE:X86 /DEF:src\Loader.def
+cl /nologo /W4 /O2 /MT /EHsc /std:c++17 /DNDEBUG /Gy /Gw /GL /c src\NativeFont.cpp /Fobuild\NativeFont.obj
 if errorlevel 1 exit /b 1
-cl /nologo /W4 /O2 /MT /EHsc /std:c++17 src\Tests.cpp build\NativeFont.obj /Fobuild\Tests.obj /Febuild\Tests.exe /link /MACHINE:X86 advapi32.lib d3d9.lib dxguid.lib gdiplus.lib user32.lib
+cl /nologo /W4 /O2 /MT /EHsc /std:c++17 /DNDEBUG /Gy /Gw /GL /LD src\SubtitleScale.cpp build\NativeFont.obj build\AsiVersion.res /Fobuild\SubtitleScale.obj /Febuild\ArkhamSubtitleScale.asi /link /MACHINE:X86 /LTCG /OPT:REF /OPT:ICF /DYNAMICBASE /NXCOMPAT /BREPRO d3d9.lib dxguid.lib gdiplus.lib user32.lib
 if errorlevel 1 exit /b 1
-cl /nologo /W4 /O2 /MT /EHsc /std:c++17 src\FontTests.cpp build\NativeFont.obj /Fobuild\FontTests.obj /Febuild\FontTests.exe /link /MACHINE:X86 advapi32.lib d3d9.lib dxguid.lib gdiplus.lib user32.lib
+cl /nologo /W4 /O2 /MT /EHsc /std:c++17 /DNDEBUG /Gy /Gw /GL /LD src\Loader.cpp build\LoaderVersion.res /Fobuild\Loader.obj /Febuild\dinput8.dll /link /MACHINE:X86 /LTCG /OPT:REF /OPT:ICF /DYNAMICBASE /NXCOMPAT /BREPRO /DEF:src\Loader.def
+if errorlevel 1 exit /b 1
+cl /nologo /W4 /O2 /MT /EHsc /std:c++17 /DSUBTITLE_TEST /c src\NativeFont.cpp /Fobuild\NativeFont.Test.obj
+if errorlevel 1 exit /b 1
+cl /nologo /W4 /O2 /MT /EHsc /std:c++17 /DSUBTITLE_TEST src\Tests.cpp build\NativeFont.Test.obj /Fobuild\Tests.obj /Febuild\Tests.exe /link /MACHINE:X86 d3d9.lib dxguid.lib gdiplus.lib user32.lib
+if errorlevel 1 exit /b 1
+cl /nologo /W4 /O2 /MT /EHsc /std:c++17 /DSUBTITLE_TEST src\FontTests.cpp build\NativeFont.Test.obj /Fobuild\FontTests.obj /Febuild\FontTests.exe /link /MACHINE:X86 d3d9.lib dxguid.lib gdiplus.lib user32.lib
 if errorlevel 1 exit /b 1
 build\Tests.exe %*
+if errorlevel 1 exit /b %errorlevel%
+build\FontTests.exe
 exit /b %errorlevel%

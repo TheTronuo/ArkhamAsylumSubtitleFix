@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and run unit tests
+        run: cmd /c build.cmd
+
+      - name: Verify release binaries
+        shell: pwsh
+        run: |
+          foreach ($file in @("build/dinput8.dll", "build/ArkhamSubtitleScale.asi")) {
+            if (-not (Test-Path $file)) { throw "Missing artifact: $file" }
+            $ver = (Get-Item $file).VersionInfo.ProductVersion
+            Write-Host "$file -> ProductVersion=$ver, Size=$((Get-Item $file).Length) bytes"
+            if (-not $ver) { throw "Missing VERSIONINFO resource in $file" }
+          }
